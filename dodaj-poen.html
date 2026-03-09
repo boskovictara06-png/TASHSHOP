@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Preusmeravanje... | TASH.SHOP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh; background: var(--sec-bg);">
+
+    <div style="text-align: center;">
+        <div class="logo" style="margin-bottom: 20px;">TASH<span>.SHOP</span></div>
+        <p style="color: var(--sec-accent);">Preusmeravamo vas na zvaničnu prodavnicu...</p>
+        <div style="margin-top: 20px; color: var(--accent);">⌛ Molimo sačekajte...</div>
+    </div>
+
+    <script>
+        async function handleRedirect() {
+            // 1. Uzmi URL iz parametra (npr. ?url=https://hm.com...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetUrl = urlParams.get('url');
+
+            if (!targetUrl) {
+                alert("Greška: URL nije pronađen.");
+                window.location.href = "proizvodi.html";
+                return;
+            }
+
+            try {
+                // 2. Pozovi backend da zabeleži klik
+                const response = await fetch(`http://localhost:3000/api/redirect?url=${encodeURIComponent(targetUrl)}`);
+                const data = await response.json();
+
+                // 3. Konačni redirect na pravi sajt prodavnice
+                window.location.href = data.redirectUrl;
+            } catch (error) {
+                console.error("Greška pri beleženju klika:", error);
+                // Čak i ako server ne odgovori, ipak ga redirect-uj da korisnik ne čeka
+                window.location.href = targetUrl;
+            }
+        }
+
+        // Pokreni odmah po učitavanju
+        handleRedirect();
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>TASH.SHOP | Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hidden { display: none !important; }
+        .login-container {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">TASH<span>.SHOP</span></div>
+        <div class="nav-links">
+            <a href="index.html">Početna</a>
+            <a href="proizvodi.html">Popusti</a>
+            <a href="admin.html" class="active">Admin</a>
+            <button id="logoutBtn" class="hidden" style="background: none; border: none; color: var(--sec-accent); cursor: pointer; margin-left: 20px;">
+                Odjavi se
+            </button>
+        </div>
+    </nav>
+
+    <div id="loginSection" class="container login-container">
+        <div class="glass-form" style="background: var(--sec-bg); color: var(--sec-accent)">
+            <h2 style="text-align: center; margin-bottom: 20px">Admin Prijava</h2>
+            <input type="text" id="username" placeholder="Korisničko ime" />
+            <input type="password" id="password" placeholder="Lozinka" />
+            <button onclick="handleLogin()" class="btn-primary" style="width: 100%">Prijavi se</button>
+            <p id="errorMsg" style="color: red; text-align: center; margin-top: 10px; display: none;">Pogrešni podaci!</p>
+        </div>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+        <section class="admin-panel" style="margin-top: 0; border-radius: 0">
+            <div class="container">
+                <h2 style="color: var(--accent); margin-bottom: 30px">Dobrodošli nazad, Admin</h2>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <h4 id="statKlikovi">0</h4>
+                        <p>Ukupno Klikova</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="statArtikli">0</h4>
+                        <p>Broj Artikala</p>
+                    </div>
+                </div>
+
+                <form id="addProductForm" class="glass-form">
+                    <h3>Dodaj novi proizvod u katalog</h3>
+                    <input type="text" id="pName" placeholder="Naziv artikla" required />
+                    <input type="text" id="pBrand" placeholder="Brend (Zara, H&M, Mango...)" required />
+                    <input type="number" id="pPrice" placeholder="Cena (RSD)" required />
+                    <input type="text" id="pUrl" placeholder="Link ka originalnom sajtu" required />
+                    <label style="display: block; margin: 10px 0 5px 0; font-size: 0.8rem; opacity: 0.8;">Slika proizvoda:</label>
+                    <input type="file" id="pImage" accept="image/*" required />
+                    <label style="display: block; margin: 10px 0 5px 0; font-size: 0.8rem; opacity: 0.8;">Slika proizvoda:</label>
+
+<div id="imagePreviewContainer" class="hidden" style="margin-top: 15px; text-align: center;">
+    <p style="font-size: 0.7rem; opacity: 0.6; margin-bottom: 5px;">Pretpregled slike:</p>
+    <img id="imagePreview" src="#" alt="Preview" style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+</div>
+
+                    <button type="submit" class="btn-accent">Objavi popust</button>
+                </form>
+            </div>
+
+            <div class="container" style="margin-top: 50px">
+                <h3 style="color: var(--accent); margin-bottom: 20px">Upravljanje postojećim proizvodima</h3>
+                <div id="admin-product-list" class="admin-grid-list"></div>
+            </div>
+        </section>
+    </div>
+
+ <div id="customModal" class="modal-overlay hidden">
+    <div class="glass-form modal-content" style="max-width: 450px;">
+        <h3 id="modalTitle" style="margin-bottom: 15px;">Naslov</h3>
+        
+        <p id="modalMessage"></p>
+
+        <div id="modalInputs" class="hidden" style="margin-top: 20px; text-align: left;">
+            <label style="font-size: 0.8rem; opacity: 0.7;">Naziv artikla:</label>
+            <input type="text" id="editName" placeholder="Naziv">
+            <label style="font-size: 0.8rem; opacity: 0.7;">Cena (RSD):</label>
+            <input type="number" id="editPrice" placeholder="Cena">
+        </div>
+
+        <div class="modal-buttons">
+            <button id="modalConfirmBtn" class="btn-accent">Potvrdi</button>
+            <button id="modalCancelBtn" class="btn-primary" style="background: #444;">Otkaži</button>
+        </div>
+    </div>
+</div></div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        // Funkcija koja povlači podatke i računa statistiku
+        async function osveziAdminStatistiku() {
+            try {
+                const res = await fetch('http://localhost:3000/api/products');
+                const proizvodi = await res.json();
+
+                // 1. Broj artikala je dužina niza
+                const brojArtikala = proizvodi.length;
+
+                // 2. Ukupan broj klikova (sabiramo polje .clicks iz svakog objekta)
+                const ukupnoKlikova = proizvodi.reduce((sum, p) => sum + (p.clicks || 0), 0);
+
+                // 3. Upisujemo u HTML
+                document.getElementById('statArtikli').innerText = brojArtikala;
+                document.getElementById('statKlikovi').innerText = ukupnoKlikova;
+
+                // Ako imaš funkciju za listanje u script.js, pozivamo je ovde
+                if (typeof loadAdminProducts === 'function') {
+                    loadAdminProducts();
+                }
+            } catch (err) {
+                console.error("Greška pri osvežavanju statistike:", err);
+            }
+        }
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem("adminLoggedIn");
+            if (isLoggedIn === "true") {
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("adminDashboard").classList.remove("hidden");
+                document.getElementById("logoutBtn").classList.remove("hidden");
+                
+                // Čim se potvrdi prijava, računamo statistiku
+                osveziAdminStatistiku();
+            }
+        }
+
+        function handleLogin() {
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+
+            if (user === 'admin' && pass === 'admin') {
+                localStorage.setItem("adminLoggedIn", "true");
+                checkAuth();
+            } else {
+                const err = document.getElementById("errorMsg");
+                err.style.display = "block";
+                setTimeout(() => (err.style.display = "none"), 3000);
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("adminLoggedIn");
+            location.reload();
+        });
+
+        // Opciono: Ako dodaješ proizvod, odmah osveži statse
+        const addForm = document.getElementById('addProductForm');
+        if(addForm) {
+            addForm.addEventListener('submit', () => {
+                // Mala zadrška da server stigne da upiše u JSON
+                setTimeout(osveziAdminStatistiku, 1000);
+            });
+        }
+    </script>
+</body>
+</html>

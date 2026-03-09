@@ -1,0 +1,579 @@
+/* TASH.SHOP - Integralni Stylesheet 
+   Paleta boja:
+   - Primarna: #ffffff (bg)
+   - Sekundarna: #fef7fc (sec-bg)
+   - Akcenat: #f4b3df (pink-accent)
+   - Sekundarni Akcenat: #896851 (brown-earth)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #ffffff;
+    --sec-bg: #fef7fc;
+    --accent: #f4b3df;
+    --sec-accent: #896851;
+    --text-main: #2d2d2d;
+    --text-light: #666666;
+    --shadow: rgba(137, 104, 81, 0.12);
+    --glass: rgba(255, 255, 255, 0.8);
+}
+
+/* --- OSNOVNI RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- NAVIGACIJA (Glassmorphism) --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 8%;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(244, 179, 223, 0.2);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--sec-accent);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--sec-accent);
+    margin-left: 2.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* --- HERO SEKCIJA (HOME) --- */
+.hero-home {
+    height: 90vh;
+    background: var(--sec-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(244, 179, 223, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(137, 104, 81, 0.08) 0%, transparent 40%);
+}
+
+.badge {
+    background: var(--accent);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(244, 179, 223, 0.4);
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    color: var(--sec-accent);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero-content h1 span {
+    color: var(--accent);
+    position: relative;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 45px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* --- DUGMIĆI --- */
+.btn-primary {
+    background-color: var(--sec-accent);
+    color: white;
+    padding: 16px 42px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.btn-outline {
+    border: 2px solid var(--sec-accent);
+    color: var(--sec-accent);
+    padding: 14px 42px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--sec-accent);
+    color: white;
+}
+
+/* --- SECTIONS & GRIDS --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.target-overlay{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* About Brief */
+.about-brief {
+    background: white;
+    padding: 100px 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    color: var(--sec-accent);
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.f-box {
+    background: var(--sec-bg);
+    padding: 35px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.f-box:hover {
+    background: white;
+    box-shadow: 0 15px 35px var(--shadow);
+    transform: translateY(-5px);
+}
+
+.f-box .icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+/* --- PROIZVODI (CATALOG) --- */
+.page-header {
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.filters input {
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: 1px solid #f0f0f0;
+    width: 350px;
+    background: var(--sec-bg);
+    outline: none;
+    transition: 0.3s;
+}
+
+.filters input:focus {
+    border-color: var(--accent);
+    background: white;
+    box-shadow: 0 0 15px rgba(244, 179, 223, 0.2);
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.sort-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.sort-select:focus {
+    border-color: var(--accent);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* Stil specifično za karticu proizvoda */
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 15px;
+    border: 1px solid #fef7fc; /* secondary-bg */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    max-width: 300px; /* Možeš prilagoditi širinu */
+    box-shadow: 0 5px 15px rgba(137, 104, 81, 0.05); /* Suptilna senka */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(137, 104, 81, 0.12);
+}
+
+/* Stil za sliku unutar kartice */
+.card img {
+    width: 100%;
+    height: 350px; /* Fiksna visina za uniformisanost grida */
+    object-fit: cover; /* Sprečava rastezanje slike */
+    border-radius: 15px !important; /* Override inline stila ako treba */
+    margin-bottom: 15px;
+}
+
+/* Brend (H&M) */
+.card h3 {
+    color: #f4b3df; /* accent boja */
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+/* Naziv proizvoda */
+.card p:first-of-type {
+    color: #896851; /* secondary-accent */
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    height: 2.5em; /* Rezervisan prostor za dva reda teksta */
+    overflow: hidden;
+}
+
+/* Cena */
+.card p strong {
+    display: block;
+    font-size: 1.3rem;
+    color: #2d2d2d;
+    margin-bottom: 20px;
+}
+
+.admin-grid-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+/* Dugme "Kupi odmah" */
+.btn-main {
+    background-color: #896851; /* secondary-accent */
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-main:hover {
+    background-color: #f4b3df; /* accent boja na hover */
+    transform: scale(1.02);
+}
+
+/* --- ADMIN DASHBOARD (Dark Theme) --- */
+.admin-panel {
+    background-color: var(--sec-accent);
+    padding: 120px 8%;
+    color: white;
+    border-radius: 80px 80px 0 0;
+    margin-top: 100px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 40px;
+    border-radius: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-card h4 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 45px;
+    max-width: 700px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-form input {
+    width: 100%;
+    padding: 18px 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border: none;
+    background: white;
+    font-size: 1rem;
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: white;
+    width: 100%;
+    padding: 18px;
+    border-radius: 15px;
+    border: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(244, 179, 223, 0.3);
+}
+
+.btn-accent:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+
+/* --- KONTAKT STRANICA --- */
+.contact-page {
+    padding: 100px 5%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to bottom, #ffffff, var(--sec-bg));
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px var(--shadow);
+}
+
+.info-side {
+    background-color: var(--sec-accent);
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-side h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.details p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.form-side {
+    padding: 80px;
+}
+
+.form-side input, .form-side textarea {
+    width: 100%;
+    padding: 18px 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #f0f0f0;
+    background: var(--sec-bg);
+    outline: none;
+    font-size: 1rem;
+}
+
+.form-side input:focus {
+    border-color: var(--accent);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 60px 0;
+    background: white;
+    color: #bbb;
+    font-weight: 500;
+}
+
+/* Stilovi za Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Zatamnjena pozadina */
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    min-width: 100px;
+}
+
+#modalTitle, #modalMessage{
+    color: white;
+}
+
+
+
+@keyframes mouseScroll {
+    0% { transform: translate(-50%, 0); opacity: 1; }
+    100% { transform: translate(-50%, 15px); opacity: 0; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+    .about-grid, .contact-container {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 { font-size: 3rem; }
+}
+
+@media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-btns { flex-direction: column; }
+    .page-header { justify-content: center; text-align: center; }
+    .filters input { width: 100%; }
+}

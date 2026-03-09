@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>TASH.SHOP | Popusti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">TASH<span>.SHOP</span></div>
+        <div class="nav-links">
+            <a href="index.html">Početna</a>
+            <a href="proizvodi.html" class="active">Popusti</a>
+            <a href="kontakt.html">Kontakt</a>
+                        <a href="admin.html">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h2>Dnevni Popusti</h2>
+         <div class="filters">
+    <input type="text" placeholder="Pretraži brend..." id="search">
+    <select id="sort-price" class="sort-select">
+        <option value="default">Sortiraj po ceni</option>
+        <option value="asc">Cena: Od niže ka višoj</option>
+        <option value="desc">Cena: Od više ka nižoj</option>
+    </select>
+</div>
+        </header>
+
+        <div id="product-grid" class="product-grid">
+            </div>
+    </div>
+
+    <!-- <section class="admin-panel">
+        <div class="container">
+            <h2 style="color: var(--accent);">Admin Dashboard</h2>
+            <div class="stats-row">
+                <div class="stat-card"><h4>1.2k</h4><p>Klikova</p></div>
+                <div class="stat-card"><h4>45</h4><p>Novih artikala</p></div>
+            </div>
+            
+            <form id="addProductForm" class="glass-form">
+                <h3>Dodaj novi proizvod</h3>
+                <input type="text" id="pName" placeholder="Naziv artikla" required>
+                <input type="text" id="pBrand" placeholder="Brend (npr. Zara)" required>
+                <input type="number" id="pPrice" placeholder="Cena (RSD)" required>
+                <input type="file" id="pImage">
+                <button type="submit" class="btn-accent">Objavi popust</button>
+            </form>
+        </div>
+    </section> -->
+
+    <script src="script.js"></script>
+</body>
+</html>
